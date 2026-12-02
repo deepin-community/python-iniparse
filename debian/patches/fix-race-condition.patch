@@ -1,0 +1,15 @@
+From: Santiago Vila <sanvila@debian.org>
+Subject: Fix race condition in test_multiprocessing
+Bug-Debian: https://bugs.debian.org/1137634
+
+--- a/tests/test_multiprocessing.py
++++ b/tests/test_multiprocessing.py
+@@ -16,7 +16,7 @@
+ 
+     def test_queue(self):
+         def getxy(_q, _w):
+-            _cfg = _q.get_nowait()
++            _cfg = _q.get(timeout=1)
+             _w.put(_cfg.x.y)
+         cfg = ini.INIConfig()
+         cfg.x.y = '42'
